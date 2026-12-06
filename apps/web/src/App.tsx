@@ -3,6 +3,7 @@ import { CARTE, EFFIGIE, MAZZI, NOME_SET, facciataPerId, type Facciata } from "@
 import { Carta } from "./Card";
 import { Partita } from "./Game";
 import { COLORE_FAZIONE, NOME_PAROLA, SPIEGA_PAROLA } from "./icons";
+import { ConInfo, InfoBottone, InfoProvider } from "./InfoBottone";
 
 type Vista = "menu" | "partita" | "collezione" | "regole";
 
@@ -26,7 +27,9 @@ class Protezione extends Component<{ children: ReactNode; onReset: () => void },
           <div className="pannello">
             <h2>Si è verificato un problema</h2>
             <p>{this.state.errore}</p>
-            <button className="btn primario" onClick={() => { this.setState({ errore: null }); this.props.onReset(); }}>Torna al menu</button>
+            <ConInfo id="torna-menu" className="bottoni">
+              <button className="btn primario" onClick={() => { this.setState({ errore: null }); this.props.onReset(); }}>Torna al menu</button>
+            </ConInfo>
           </div>
         </div>
       );
@@ -48,24 +51,33 @@ export function App() {
   };
 
   return (
+    <InfoProvider>
     <div className="app">
       <header className={`intestazione${menuAperto ? " aperta" : ""}`}>
         <div className="logo" onClick={() => vai("menu")}>
           <span className="logo-gemma">💠</span>
           <span className="logo-testo">PENTARCHIA</span>
         </div>
-        <button
-          className="menu-toggle"
-          aria-label={menuAperto ? "Chiudi il menu" : "Apri il menu"}
-          aria-expanded={menuAperto}
-          onClick={() => setMenuAperto((x) => !x)}
-        >
-          {menuAperto ? "✕" : "☰"}
-        </button>
+        <ConInfo id="nav-menu" className="menu-toggle-info">
+          <button
+            className="menu-toggle"
+            aria-label={menuAperto ? "Chiudi il menu" : "Apri il menu"}
+            aria-expanded={menuAperto}
+            onClick={() => setMenuAperto((x) => !x)}
+          >
+            {menuAperto ? "✕" : "☰"}
+          </button>
+        </ConInfo>
         <nav>
-          <button className={vista === "menu" || vista === "partita" ? "attivo" : ""} onClick={() => vai("menu")}>Gioca</button>
-          <button className={vista === "collezione" ? "attivo" : ""} onClick={() => vai("collezione")}>Collezione</button>
-          <button className={vista === "regole" ? "attivo" : ""} onClick={() => vai("regole")}>Regole</button>
+          <ConInfo id="nav-gioca">
+            <button className={vista === "menu" || vista === "partita" ? "attivo" : ""} onClick={() => vai("menu")}>Gioca</button>
+          </ConInfo>
+          <ConInfo id="nav-collezione">
+            <button className={vista === "collezione" ? "attivo" : ""} onClick={() => vai("collezione")}>Collezione</button>
+          </ConInfo>
+          <ConInfo id="nav-regole">
+            <button className={vista === "regole" ? "attivo" : ""} onClick={() => vai("regole")}>Regole</button>
+          </ConInfo>
         </nav>
         <div className="portafoglio" title="Il gioco funziona senza alcuna blockchain. Gli adattatori di catena si collegheranno qui.">
           <span className="punto" /> Modalità offline · nessun portafoglio richiesto
@@ -93,7 +105,7 @@ export function App() {
                   <div key={m.id} className={`mazzo ${mazzo === m.id ? "scelto" : ""}`} style={{ ["--c" as string]: COLORE_FAZIONE[m.colori[0]] }} onClick={() => setMazzo(m.id)}>
                     <Carta f={stella} taglia="media" />
                     <div className="mazzo-info">
-                      <h3>{m.nome}</h3>
+                      <h3 className="con-info-titolo">{m.nome} <InfoBottone id="mazzo" /></h3>
                       <p>{m.descrizione}</p>
                       <p className="piccolo">40 carte · {Object.keys(m.lista).length} carte diverse</p>
                     </div>
@@ -101,9 +113,11 @@ export function App() {
                 );
               })}
             </div>
-            <button className="btn primario grande" onClick={() => { nuovoSeme(); vai("partita"); }}>
-              Gioca contro l'IA ⚔
-            </button>
+            <ConInfo id="gioca-ia" className="avvio">
+              <button className="btn primario grande" onClick={() => { nuovoSeme(); vai("partita"); }}>
+                Gioca contro l'IA ⚔
+              </button>
+            </ConInfo>
             <p className="nota">L'IA userà il mazzo «{MAZZI.find((m) => m.id === mazzoIA)?.nome}». Le partite girano interamente nel browser.</p>
           </main>
         )}
@@ -112,7 +126,7 @@ export function App() {
         )}
         {vista === "collezione" && (
           <main className="collezione">
-            <h2>Collezione · {CARTE.length} carte + {EFFIGIE.length} effigie</h2>
+            <h2 className="con-info-titolo">Collezione · {CARTE.length} carte + {EFFIGIE.length} effigie <InfoBottone id="collezione" /></h2>
             {MAZZI.map((m) => (
               <section key={m.id}>
                 <h3 style={{ color: COLORE_FAZIONE[m.colori[0]] }}>{m.nome}</h3>
@@ -139,7 +153,7 @@ export function App() {
         )}
         {vista === "regole" && (
           <main className="regole">
-            <h2>Regole in breve</h2>
+            <h2 className="con-info-titolo">Regole in breve <InfoBottone id="regole" /></h2>
             <ol>
               <li><b>Obiettivo:</b> porta la vitalità dell'avversario da 20 a 0. Perde anche chi deve pescare da una riserva vuota.</li>
               <li><b>Inizio:</b> mazzi da 40 carte, mano di 7. Puoi rilanciare (rimescolare e ripescare 7), poi metti sotto la riserva una carta per ogni rilancio. Chi inizia salta la prima pesca.</li>
@@ -160,5 +174,6 @@ export function App() {
         )}
       </Protezione>
     </div>
+    </InfoProvider>
   );
 }

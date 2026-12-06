@@ -34,7 +34,7 @@ button { font-family: inherit; }
 .logo-testo { font-family: Cinzel, serif; font-weight: 800; letter-spacing: 3px; font-size: 22px;
   background: linear-gradient(90deg, #ffe7a3, #fff, #c9b6ff); -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 0 24px rgba(176,108,255,.45); }
-nav { display: flex; gap: 6px; }
+nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 nav button { background: transparent; color: var(--tenue); border: 1px solid transparent; padding: 7px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
 nav button:hover { color: var(--testo); border-color: var(--bordo); }
 nav button.attivo { color: #fff; border-color: var(--viola); box-shadow: 0 0 14px rgba(176,108,255,.45) inset; }
@@ -199,6 +199,25 @@ nav button.attivo { color: #fff; border-color: var(--viola); box-shadow: 0 0 14p
 .pannello.fine.perso h1 { color: var(--rosso); text-shadow: 0 0 24px var(--rosso); }
 .ultima { color: var(--tenue); font-size: 13px; max-width: 520px; margin: 8px auto 18px; }
 
+
+/* ---------- pulsanti informazioni ---------- */
+.con-info { display: inline-flex; align-items: center; gap: 5px; min-width: 0; vertical-align: middle; }
+.con-info-titolo { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.collezione h2.con-info-titolo, .regole h2.con-info-titolo { display: flex; }
+.mazzo h3.con-info-titolo { display: inline-flex; justify-content: flex-start; }
+.con-info.avvio { display: flex; justify-content: center; width: 100%; margin: 0 auto; }
+.con-info.menu-toggle-info { display: none; }
+.mano-etichetta { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--tenue); margin-bottom: 2px; }
+.info-btn { flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ciano); background: rgba(56, 225, 255, .12); color: var(--ciano); font: 800 12px/1 Cinzel, serif; cursor: pointer; padding: 0; box-shadow: 0 0 8px rgba(56, 225, 255, .4); display: grid; place-items: center; text-transform: lowercase; }
+.info-btn:hover, .info-btn:focus-visible { background: rgba(56, 225, 255, .3); box-shadow: 0 0 14px var(--ciano); outline: 2px solid var(--ciano); outline-offset: 2px; }
+.info-btn.aperto { background: var(--ciano); color: #0b0818; }
+.info-popover { position: fixed; z-index: 80; width: min(320px, calc(100vw - 16px)); max-height: min(50vh, 280px); overflow: auto; padding: 12px 14px 14px; border-radius: 14px; border: 1px solid var(--ciano); background: linear-gradient(160deg, #1a1236, #0b0818); box-shadow: 0 0 28px rgba(56, 225, 255, .45); color: var(--testo); text-align: left; }
+.info-capo { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.info-capo strong { font-family: Cinzel, serif; color: var(--ciano); font-size: 15px; line-height: 1.2; }
+.info-popover p { margin: 0; font-size: 13px; line-height: 1.45; color: #ddd8ff; }
+.info-chiudi { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--bordo); background: transparent; color: var(--testo); font-size: 20px; line-height: 1; cursor: pointer; }
+.info-chiudi:hover, .info-chiudi:focus-visible { border-color: var(--ciano); color: var(--ciano); outline: none; }
+
 @media (max-width: 1000px) {
   .partita { grid-template-columns: 1fr; padding: 8px; }
   .laterale { position: static; height: auto; }
@@ -217,10 +236,12 @@ nav button.attivo { color: #fff; border-color: var(--viola); box-shadow: 0 0 14p
   .logo { gap: 6px; min-width: 0; }
   .logo-gemma { font-size: 20px; }
   .logo-testo { font-size: 15px; letter-spacing: 1px; }
-  .menu-toggle { display: grid; place-items: center; margin-left: auto; width: 40px; height: 40px; border: 1px solid var(--bordo); border-radius: 10px; background: rgba(176,108,255,.12); color: var(--testo); font-size: 22px; cursor: pointer; }
-  nav { display: none; flex-direction: column; width: 100%; gap: 4px; padding-top: 4px; }
+  .con-info.menu-toggle-info { display: inline-flex; margin-left: auto; align-items: center; }
+  .menu-toggle { display: grid; place-items: center; margin-left: 0; width: 40px; height: 40px; border: 1px solid var(--bordo); border-radius: 10px; background: rgba(176,108,255,.12); color: var(--testo); font-size: 22px; cursor: pointer; }
+  nav { display: none; flex-direction: column; width: 100%; gap: 4px; padding-top: 4px; align-items: stretch; }
   .intestazione.aperta nav { display: flex; }
-  nav button { width: 100%; text-align: left; padding: 10px 14px; }
+  nav .con-info { width: 100%; }
+  nav button { flex: 1; width: auto; text-align: left; padding: 10px 14px; }
   .menu, .collezione, .regole { padding: 16px 12px 28px; padding-bottom: max(28px, env(safe-area-inset-bottom)); }
   .eroe { margin: 4px 0 16px; }
   .menu h2 { font-size: 1.15rem; }
@@ -259,7 +280,8 @@ nav button.attivo { color: #fff; border-color: var(--viola); box-shadow: 0 0 14p
   .messaggio { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 10px; min-height: 0; }
   .messaggio > span { font-size: 13px; }
   .bottoni { justify-content: stretch; }
-  .bottoni .btn { flex: 1; text-align: center; padding: 9px 10px; font-size: 13px; }
+  .bottoni .con-info { flex: 1 1 auto; }
+  .bottoni .btn { flex: 1; width: 100%; text-align: center; padding: 9px 10px; font-size: 13px; }
   .opzioni { flex-wrap: wrap; gap: 8px; font-size: 12px; }
   .coda { overflow-x: clip; }
   .coda-lista { gap: 6px; }

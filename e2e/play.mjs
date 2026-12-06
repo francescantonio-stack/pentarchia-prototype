@@ -25,12 +25,13 @@ for (let n = 0; n < PARTITE; n++) {
   if (n === 0) {
     const mazzi = page.locator(".mazzo");
     await mazzi.nth(Number(MAZZO ?? 0) % 2).click();
-    await clic(page.getByRole("button", { name: /Gioca contro l'IA/ }));
+    await clic(page.getByRole("button", { name: /^Gioca contro l'IA/ }));
   }
   const t0 = Date.now();
   let passi = 0, bloccato = 0, ultimoLog = 0;
   while (true) {
     passi++;
+    if (await page.locator(".info-popover").count()) await page.keyboard.press("Escape");
     if (passi === 70 && n === 0) await page.screenshot({ path: "/tmp/pent_mid.png" });
     if (Date.now() - t0 > 240000) { errori.push(`partita ${n}: tempo scaduto`); break; }
     const st = await page.evaluate(() => {
@@ -40,7 +41,7 @@ for (let n = 0; n < PARTITE; n++) {
     if (st?.fase === "finita" && (await page.locator(".pannello.fine").count())) {
       risultati.push({ partita: n, vincitore: st.vincitore === 0 ? "giocatore" : st.vincitore === 1 ? "IA" : "pareggio", turno: st.turno, passi });
       console.log("Fine partita", n, risultati.at(-1));
-      if (n < PARTITE - 1) await clic(page.getByRole("button", { name: /Rivincita/ }));
+      if (n < PARTITE - 1) await clic(page.getByRole("button", { name: /^Rivincita/ }));
       break;
     }
     if (st && st.log === ultimoLog) bloccato++; else bloccato = 0;
@@ -63,18 +64,18 @@ for (let n = 0; n < PARTITE; n++) {
     // 2. bersaglio richiesto
     if (await page.getByText(/Scegli un bersaglio/).count()) {
       const b = page.locator(".bersagliabile");
-      if (await b.count()) await clic(b.last()); else await clic(page.getByRole("button", { name: "Annulla" }));
+      if (await b.count()) await clic(b.last()); else await clic(page.getByRole("button", { name: "Annulla", exact: true }));
       continue;
     }
     // 3. assalti
-    const tutte = page.getByRole("button", { name: "Tutte" });
+    const tutte = page.getByRole("button", { name: "Tutte", exact: true });
     if (await tutte.count()) {
       if (Math.random() < 0.8) await clic(tutte);
       await clic(page.getByRole("button", { name: /Assalta con|Nessun assalto/ }));
       continue;
     }
     // 4. intercetti: a volte intercetta con la prima unita disponibile
-    const confInt = page.getByRole("button", { name: /intercett/i });
+    const confInt = page.getByRole("button", { name: /^(Conferma .+ intercetti|Nessun intercetto)/ });
     if (await confInt.count()) {
       const mie = page.locator(".campo-0 .riga-unita .carta.selezionabile");
       if ((await mie.count()) && Math.random() < 0.6) {
@@ -82,7 +83,7 @@ for (let n = 0; n < PARTITE; n++) {
         const att = page.locator(".campo-1 .carta.bersagliabile");
         if (await att.count()) await clic(att.first());
       }
-      await clic(page.getByRole("button", { name: /intercett/i }));
+      await clic(page.getByRole("button", { name: /^(Conferma .+ intercetti|Nessun intercetto)/ }));
       continue;
     }
     // 5. giocate dalla mano

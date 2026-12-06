@@ -76,23 +76,23 @@ for (const vp of VIEWPORTS) {
 
   report.push({ viewport: vp.name, ...(await visita(page, "home", `${vp.name}-home.png`)) });
 
-  await clic(page.getByRole("button", { name: "Apri il menu" }).or(page.getByRole("button", { name: "Collezione" })));
-  await clic(page.getByRole("button", { name: "Collezione" }));
+  await clic(page.getByRole("button", { name: "Apri il menu", exact: true }).or(page.getByRole("button", { name: "Collezione", exact: true })));
+  await clic(page.getByRole("button", { name: "Collezione", exact: true }));
   await page.waitForTimeout(200);
   report.push({ viewport: vp.name, ...(await visita(page, "collezione", `${vp.name}-collezione.png`)) });
 
-  await clic(page.getByRole("button", { name: "Apri il menu" }).or(page.getByRole("button", { name: "Regole" })));
-  await clic(page.getByRole("button", { name: "Regole" }));
+  await clic(page.getByRole("button", { name: "Apri il menu", exact: true }).or(page.getByRole("button", { name: "Regole", exact: true })));
+  await clic(page.getByRole("button", { name: "Regole", exact: true }));
   await page.waitForTimeout(200);
   report.push({ viewport: vp.name, ...(await visita(page, "regole", `${vp.name}-regole.png`)) });
 
-  await clic(page.getByRole("button", { name: "Apri il menu" }).or(page.getByRole("button", { name: "Gioca" })));
+  await clic(page.getByRole("button", { name: "Apri il menu", exact: true }).or(page.getByRole("button", { name: "Gioca" })));
   await clic(page.getByRole("button", { name: "Gioca", exact: true }));
   await page.waitForTimeout(200);
   report.push({ viewport: vp.name, ...(await visita(page, "menu", `${vp.name}-menu.png`)) });
 
   // apri una partita e fotografa rilancio + tavolo
-  await clic(page.getByRole("button", { name: /Gioca contro l'IA/ }));
+  await clic(page.getByRole("button", { name: /^Gioca contro l'IA/ }));
   await page.locator(".overlay .pannello, .mano-grande, .pannello h2").first().waitFor({ timeout: 8000 });
   report.push({ viewport: vp.name, ...(await visita(page, "rilancio", `${vp.name}-rilancio.png`)) });
   await clic(page.getByRole("button", { name: /^Tieni/ }));
@@ -113,12 +113,13 @@ const risultati = [];
   for (let n = 0; n < PARTITE; n++) {
     if (n === 0) {
       await clic(page.locator(".mazzo").nth(0));
-      await clic(page.getByRole("button", { name: /Gioca contro l'IA/ }));
+      await clic(page.getByRole("button", { name: /^Gioca contro l'IA/ }));
     }
     const t0 = Date.now();
     let passi = 0, bloccato = 0, ultimoLog = 0;
     while (true) {
       passi++;
+      if (await page.locator(".info-popover").count()) await page.keyboard.press("Escape");
       if (Date.now() - t0 > 240000) {
         errori.push(`partita ${n}: tempo scaduto`);
         await page.screenshot({ path: join(OUT, `stuck-${n}.png`) });
@@ -132,7 +133,7 @@ const risultati = [];
         risultati.push({ partita: n, vincitore: st.vincitore === 0 ? "giocatore" : st.vincitore === 1 ? "IA" : "pareggio", turno: st.turno, passi });
         console.log("Fine partita", n, risultati.at(-1));
         await page.screenshot({ path: join(OUT, `fine-${n}.png`) });
-        if (n < PARTITE - 1) await clic(page.getByRole("button", { name: /Rivincita/ }));
+        if (n < PARTITE - 1) await clic(page.getByRole("button", { name: /^Rivincita/ }));
         break;
       }
       if (st && st.log === ultimoLog) bloccato++;
@@ -158,16 +159,16 @@ const risultati = [];
       if (await page.getByText(/Scegli un bersaglio/).count()) {
         const b = page.locator(".bersagliabile");
         if (await b.count()) await clic(b.last());
-        else await clic(page.getByRole("button", { name: "Annulla" }));
+        else await clic(page.getByRole("button", { name: "Annulla", exact: true }));
         continue;
       }
-      const tutte = page.getByRole("button", { name: "Tutte" });
+      const tutte = page.getByRole("button", { name: "Tutte", exact: true });
       if (await tutte.count()) {
         if (Math.random() < 0.8) await clic(tutte);
         await clic(page.getByRole("button", { name: /Assalta con|Nessun assalto/ }));
         continue;
       }
-      const confInt = page.getByRole("button", { name: /intercett/i });
+      const confInt = page.getByRole("button", { name: /^(Conferma .+ intercetti|Nessun intercetto)/ });
       if (await confInt.count()) {
         const mie = page.locator(".campo-0 .riga-unita .carta.selezionabile");
         if ((await mie.count()) && Math.random() < 0.6) {
@@ -175,7 +176,7 @@ const risultati = [];
           const att = page.locator(".campo-1 .carta.bersagliabile");
           if (await att.count()) await clic(att.first());
         }
-        await clic(page.getByRole("button", { name: /intercett/i }));
+        await clic(page.getByRole("button", { name: /^(Conferma .+ intercetti|Nessun intercetto)/ }));
         continue;
       }
       const giocabili = page.locator(".mano .carta.giocabile");

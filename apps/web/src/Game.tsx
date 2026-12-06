@@ -30,6 +30,7 @@ import {
 } from "@pentarchia/core";
 import { Carta, Dorso } from "./Card";
 import { NOME_PAROLA, SPIEGA_PAROLA } from "./icons";
+import { ConInfo, InfoBottone } from "./InfoBottone";
 
 interface Props {
   mazzoMio: string;
@@ -358,23 +359,27 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
   else if (chi === 1) messaggio = s.passo === "intercetti" && !s.scontro?.dichiaratiIntercetti ? "L'IA sceglie come intercettare…" : "L'IA sta agendo…";
   else if (mira !== null) {
     messaggio = `Scegli un bersaglio per ${facciata(s, mira).nome}.`;
-    bottoni.push(<button key="ann" className="btn secondario" onClick={() => setMira(null)}>Annulla</button>);
+    bottoni.push(<ConInfo key="ann" id="annulla"><button className="btn secondario" onClick={() => setMira(null)}>Annulla</button></ConInfo>);
   } else if (inScarto) messaggio = `Hai troppe carte: scegline ${s.scartoRichiesto} da scartare.`;
   else if (dichiaroAssalti) {
     messaggio = "Scegli le unità che assalgono (clicca sulle tue unità evidenziate).";
     bottoni.push(
-      <button key="tutti" className="btn secondario" onClick={() => setAssSel(possoAssalire)}>Tutte</button>,
-      <button key="ok" className="btn primario" onClick={() => esegui({ tipo: "dichiaraAssalti", giocatore: 0, assalitori: assSel })}>
-        {assSel.length ? `Assalta con ${assSel.length} ⚔` : "Nessun assalto"}
-      </button>,
+      <ConInfo key="tutti" id="assalti-tutte"><button className="btn secondario" onClick={() => setAssSel(possoAssalire)}>Tutte</button></ConInfo>,
+      <ConInfo key="ok" id="conferma-assalti">
+        <button className="btn primario" onClick={() => esegui({ tipo: "dichiaraAssalti", giocatore: 0, assalitori: assSel })}>
+          {assSel.length ? `Assalta con ${assSel.length} ⚔` : "Nessun assalto"}
+        </button>
+      </ConInfo>,
     );
   } else if (dichiaroIntercetti) {
     const dmg = s.scontro!.assalitori.reduce((t, a) => t + impulso(s, a), 0);
     messaggio = `L'IA assale (${dmg} danni in arrivo). Clicca una tua unità libera, poi l'assalitore da intercettare.`;
     bottoni.push(
-      <button key="ok" className="btn primario" onClick={() => esegui({ tipo: "dichiaraIntercetti", giocatore: 0, blocchi })}>
-        {blocchi.length ? `Conferma ${blocchi.length} intercetti 🛡` : "Nessun intercetto"}
-      </button>,
+      <ConInfo key="ok" id="conferma-intercetti">
+        <button className="btn primario" onClick={() => esegui({ tipo: "dichiaraIntercetti", giocatore: 0, blocchi })}>
+          {blocchi.length ? `Conferma ${blocchi.length} intercetti 🛡` : "Nessun intercetto"}
+        </button>
+      </ConInfo>,
     );
   } else if (hoDiritto) {
     if (cima) messaggio = cima.controllore === 1 ? `L'IA ha messo in coda ${facciata(s, cima.uid).nome}. Puoi rispondere con una reazione o lasciarla risolvere.` : `${facciata(s, cima.uid).nome} è in coda.`;
@@ -384,10 +389,11 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
     else if (s.passo === "fine" && s.attivo === 1) messaggio = "Fine del turno dell'IA: puoi ancora usare le reazioni.";
     else messaggio = `${NOMI_PASSO[s.passo]}: hai il diritto di azione.`;
     const etichetta = cima ? "Lascia risolvere ▶" : s.attivo === 0 && s.passo === "principale1" ? "Vai allo scontro ⚔" : s.attivo === 0 && s.passo === "principale2" ? "Fine turno ⏭" : "Passa ▶";
-    bottoni.push(<button key="passa" className="btn primario" onClick={() => esegui({ tipo: "passa", giocatore: 0 })}>{etichetta}</button>);
+    const idPassa = cima ? "lascia-risolvere" : s.attivo === 0 && s.passo === "principale1" ? "vai-scontro" : s.attivo === 0 && s.passo === "principale2" ? "fine-turno" : "passa";
+    bottoni.push(<ConInfo key="passa" id={idPassa}><button className="btn primario" onClick={() => esegui({ tipo: "passa", giocatore: 0 })}>{etichetta}</button></ConInfo>);
   }
   if (s.fase === "gioco" && s.attivo === 0 && !fineTurno && !(s.passo === "principale2" && hoDiritto && !cima) && chi === 0 && !dichiaroIntercetti)
-    bottoni.push(<button key="ft" className="btn secondario" onClick={() => setFineTurno(true)} title="Passa automaticamente fino alla fine del tuo turno">Salta a fine turno</button>);
+    bottoni.push(<ConInfo key="ft" id="salta-fine-turno"><button className="btn secondario" onClick={() => setFineTurno(true)} title="Passa automaticamente fino alla fine del tuo turno">Salta a fine turno</button></ConInfo>);
 
   const passoAttivo = PASSI_VISIBILI.findIndex((p) => p.id.includes(s.passo));
 
@@ -437,7 +443,7 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
           )}
           {s.coda.length > 0 && (
             <div className="coda">
-              <div className="coda-titolo">Coda di risoluzione (l'ultima si risolve per prima)</div>
+              <div className="coda-titolo con-info-titolo">Coda di risoluzione (l'ultima si risolve per prima) <InfoBottone id="coda" /></div>
               <div className="coda-lista">
                 {[...s.coda].reverse().map((o, i) => {
                   const f = facciata(s, o.uid);
@@ -459,15 +465,20 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
         <div className="lato lato-io">
           {Ritratto({ g: 0 })}
           <div className="opzioni">
-            <label title="Fermati a ogni diritto di azione, anche quando l'interfaccia passerebbe da sola">
-              <input type="checkbox" checked={fermaSempre} onChange={(e) => setFermaSempre(e.target.checked)} /> Fermati sempre
-            </label>
-            <button className="btn piccolo" onClick={() => confirm("Vuoi abbandonare la partita?") && esegui({ tipo: "abbandona", giocatore: 0 })} disabled={s.fase === "finita"}>
-              Abbandona
-            </button>
+            <ConInfo id="ferma-sempre">
+              <label title="Fermati a ogni diritto di azione, anche quando l'interfaccia passerebbe da sola">
+                <input type="checkbox" checked={fermaSempre} onChange={(e) => setFermaSempre(e.target.checked)} /> Fermati sempre
+              </label>
+            </ConInfo>
+            <ConInfo id="abbandona">
+              <button className="btn piccolo" onClick={() => confirm("Vuoi abbandonare la partita?") && esegui({ tipo: "abbandona", giocatore: 0 })} disabled={s.fase === "finita"}>
+                Abbandona
+              </button>
+            </ConInfo>
           </div>
         </div>
         <div className={`mano ${inRilancio || inScarto ? "in-scelta" : ""}`}>
+          <div className="mano-etichetta"><span>La tua mano</span> <InfoBottone id="mano" /></div>
           {io.mano.map((u) => (
             <Carta key={u} f={facciata(s, u)} taglia="media" classi={manoClassi(u)} onClick={() => clickMano(u)} onHover={setHover} />
           ))}
@@ -515,16 +526,20 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
               ))}
             </div>
             <div className="bottoni">
-              <button
-                className="btn primario"
-                disabled={selMano.length !== Math.min(io.rilanci, io.mano.length)}
-                onClick={() => esegui({ tipo: "tieni", giocatore: 0, sotto: selMano })}
-              >
-                Tieni {io.rilanci > 0 ? `(metti sotto ${selMano.length}/${Math.min(io.rilanci, io.mano.length)})` : ""}
-              </button>
-              <button className="btn secondario" disabled={io.rilanci >= 7} onClick={() => esegui({ tipo: "rilancio", giocatore: 0 })}>
-                Rilancia ↻
-              </button>
+              <ConInfo id="tieni">
+                <button
+                  className="btn primario"
+                  disabled={selMano.length !== Math.min(io.rilanci, io.mano.length)}
+                  onClick={() => esegui({ tipo: "tieni", giocatore: 0, sotto: selMano })}
+                >
+                  Tieni {io.rilanci > 0 ? `(metti sotto ${selMano.length}/${Math.min(io.rilanci, io.mano.length)})` : ""}
+                </button>
+              </ConInfo>
+              <ConInfo id="rilancia">
+                <button className="btn secondario" disabled={io.rilanci >= 7} onClick={() => esegui({ tipo: "rilancio", giocatore: 0 })}>
+                  Rilancia ↻
+                </button>
+              </ConInfo>
             </div>
           </div>
         </div>
@@ -541,9 +556,11 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
               ))}
             </div>
             <div className="bottoni">
-              <button className="btn primario" disabled={selMano.length !== s.scartoRichiesto} onClick={() => esegui({ tipo: "scarta", giocatore: 0, uids: selMano })}>
-                Scarta {selMano.length}/{s.scartoRichiesto}
-              </button>
+              <ConInfo id="scarta">
+                <button className="btn primario" disabled={selMano.length !== s.scartoRichiesto} onClick={() => esegui({ tipo: "scarta", giocatore: 0, uids: selMano })}>
+                  Scarta {selMano.length}/{s.scartoRichiesto}
+                </button>
+              </ConInfo>
             </div>
           </div>
         </div>
@@ -558,8 +575,8 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
             </p>
             <p className="ultima">{s.log.slice(-3).join(" ")}</p>
             <div className="bottoni">
-              <button className="btn primario" onClick={onRivincita}>Rivincita ↻</button>
-              <button className="btn secondario" onClick={onMenu}>Menu</button>
+              <ConInfo id="rivincita"><button className="btn primario" onClick={onRivincita}>Rivincita ↻</button></ConInfo>
+              <ConInfo id="menu-fine"><button className="btn secondario" onClick={onMenu}>Menu</button></ConInfo>
             </div>
           </div>
         </div>
