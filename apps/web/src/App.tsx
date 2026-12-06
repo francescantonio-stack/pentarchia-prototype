@@ -39,20 +39,33 @@ export function App() {
   const [mazzo, setMazzo] = useState(MAZZI[0].id);
   const [seme, setSeme] = useState(() => (Date.now() ^ (Math.random() * 1e9)) | 0);
   const [anteprima, setAnteprima] = useState<Facciata | null>(null);
+  const [menuAperto, setMenuAperto] = useState(false);
   const mazzoIA = MAZZI.find((m) => m.id !== mazzo)?.id ?? mazzo;
   const nuovoSeme = () => setSeme((Date.now() ^ (Math.random() * 1e9)) | 0);
+  const vai = (v: Vista) => {
+    setVista(v);
+    setMenuAperto(false);
+  };
 
   return (
     <div className="app">
-      <header className="intestazione">
-        <div className="logo" onClick={() => setVista("menu")}>
+      <header className={`intestazione${menuAperto ? " aperta" : ""}`}>
+        <div className="logo" onClick={() => vai("menu")}>
           <span className="logo-gemma">💠</span>
           <span className="logo-testo">PENTARCHIA</span>
         </div>
+        <button
+          className="menu-toggle"
+          aria-label={menuAperto ? "Chiudi il menu" : "Apri il menu"}
+          aria-expanded={menuAperto}
+          onClick={() => setMenuAperto((x) => !x)}
+        >
+          {menuAperto ? "✕" : "☰"}
+        </button>
         <nav>
-          <button className={vista === "menu" ? "attivo" : ""} onClick={() => setVista("menu")}>Gioca</button>
-          <button className={vista === "collezione" ? "attivo" : ""} onClick={() => setVista("collezione")}>Collezione</button>
-          <button className={vista === "regole" ? "attivo" : ""} onClick={() => setVista("regole")}>Regole</button>
+          <button className={vista === "menu" || vista === "partita" ? "attivo" : ""} onClick={() => vai("menu")}>Gioca</button>
+          <button className={vista === "collezione" ? "attivo" : ""} onClick={() => vai("collezione")}>Collezione</button>
+          <button className={vista === "regole" ? "attivo" : ""} onClick={() => vai("regole")}>Regole</button>
         </nav>
         <div className="portafoglio" title="Il gioco funziona senza alcuna blockchain. Gli adattatori di catena si collegheranno qui.">
           <span className="punto" /> Modalità offline · nessun portafoglio richiesto
@@ -88,14 +101,14 @@ export function App() {
                 );
               })}
             </div>
-            <button className="btn primario grande" onClick={() => { nuovoSeme(); setVista("partita"); }}>
+            <button className="btn primario grande" onClick={() => { nuovoSeme(); vai("partita"); }}>
               Gioca contro l'IA ⚔
             </button>
             <p className="nota">L'IA userà il mazzo «{MAZZI.find((m) => m.id === mazzoIA)?.nome}». Le partite girano interamente nel browser.</p>
           </main>
         )}
         {vista === "partita" && (
-          <Partita key={seme} mazzoMio={mazzo} mazzoIA={mazzoIA} seme={seme} onMenu={() => setVista("menu")} onRivincita={nuovoSeme} />
+          <Partita key={seme} mazzoMio={mazzo} mazzoIA={mazzoIA} seme={seme} onMenu={() => vai("menu")} onRivincita={nuovoSeme} />
         )}
         {vista === "collezione" && (
           <main className="collezione">

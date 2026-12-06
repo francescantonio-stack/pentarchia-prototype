@@ -4,3 +4,6 @@ target
 *.log
 .env
 .near-credentials
+
+e2e/screenshots
+
