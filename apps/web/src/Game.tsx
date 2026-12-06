@@ -73,7 +73,7 @@ export function Partita({ mazzoMio, mazzoIA, seme, onMenu, onRivincita }: Props)
       creaPartita({
         seme,
         mazzi: [listaMazzo(MAZZI.find((m) => m.id === mazzoMio)!.lista), listaMazzo(MAZZI.find((m) => m.id === mazzoIA)!.lista)],
-        nomi: ["Tu", "IA"],
+        nomi: ["Giocatore", "IA"],
       }),
     [seme, mazzoMio, mazzoIA],
   );

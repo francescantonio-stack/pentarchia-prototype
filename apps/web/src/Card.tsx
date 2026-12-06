@@ -44,7 +44,9 @@ export function Carta({ f, stato, taglia = "media", classi = [], onClick, onHove
   const tem = stato?.tempra ?? f.tempra;
   const modP = imp !== undefined && f.impulso !== undefined ? Math.sign(imp - f.impulso) : 0;
   const modT = tem !== undefined && f.tempra !== undefined ? Math.sign(tem - f.tempra) : 0;
-  const tipo = [NOME_TIPO[f.tipo], ...f.sottotipi].filter(Boolean).join(" · ");
+  const nomeTipo = NOME_TIPO[f.tipo];
+  const tipo = [nomeTipo, ...f.sottotipi.filter((st) => !st.toLowerCase().startsWith(nomeTipo.toLowerCase()))].filter(Boolean).join(" · ");
+  const tipoMostrato = f.fondamentale ? `${nomeTipo} fondamentale` : tipo;
   return (
     <div
       className={["carta", `carta-${taglia}`, f.tipo, stato?.impegnata ? "impegnata" : "", f.effigie ? "effigie" : "", ...classi].join(" ")}
@@ -62,7 +64,7 @@ export function Carta({ f, stato, taglia = "media", classi = [], onClick, onHove
         <span className="carta-icona">{ICONE[f.id] ?? "💠"}</span>
         {f.unico && <span className="carta-unico">UNICO</span>}
       </div>
-      {taglia !== "mini" && <div className="carta-tipo">{tipo}</div>}
+      {taglia !== "mini" && <div className="carta-tipo">{tipoMostrato}</div>}
       {taglia !== "mini" && (
         <div className="carta-testo">
           {f.testo || <i>—</i>}
