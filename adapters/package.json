@@ -1,0 +1,9 @@
+{
+  "name": "@pentarchia/adapters",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": { "test": "vitest run" },
+  "dependencies": { "@pentarchia/core": "0.1.0" },
+  "devDependencies": { "vitest": "^3.2.4" }
+}

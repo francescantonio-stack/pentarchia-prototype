@@ -1,0 +1,12 @@
+{
+  "name": "pentarchia",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*", "adapters", "apps/*"],
+  "scripts": {
+    "test": "npm run test -w @pentarchia/core && npm run test -w @pentarchia/adapters",
+    "build": "npm run build -w @pentarchia/web",
+    "dev": "npm run dev -w @pentarchia/web",
+    "sim": "npm run sim -w @pentarchia/core"
+  }
+}

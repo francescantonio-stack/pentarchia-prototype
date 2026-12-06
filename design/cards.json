@@ -1,0 +1,1309 @@
+{
+  "schema_version": 1,
+  "set_id": "proto",
+  "set_name": "Prototipo Alfa",
+  "language": "it",
+  "vocabulary": {
+    "factions": {
+      "fiamma": "Fiamma (aggressivo: impeto, danni diretti)",
+      "marea": "Marea (controllo: pesca, interruzioni, rimbalzi)"
+    },
+    "card_types": [
+      "dominio",
+      "unita",
+      "reliquia",
+      "suggello",
+      "rituale",
+      "reazione"
+    ],
+    "rarities": [
+      "basic",
+      "ordinaria",
+      "insolita",
+      "pregiata",
+      "eminente"
+    ],
+    "keywords": {
+      "sovrastare": "Sovrastare",
+      "altitudine": "Altitudine",
+      "allerta": "Allerta",
+      "impeto": "Impeto",
+      "colpoAnticipato": "Colpo anticipato",
+      "doppioColpo": "Doppio colpo",
+      "oltrepassare": "Oltrepassare",
+      "colpoFatale": "Colpo fatale",
+      "trasfusione": "Trasfusione",
+      "schermo": "Schermo",
+      "presidio": "Presidio",
+      "infrangibile": "Infrangibile",
+      "prontezza": "Prontezza",
+      "doppioIntercetto": "Doppio intercetto",
+      "scotto": "Scotto N (forma 'scotto:N'; definita nelle regole, non usata dalle carte del prototipo)"
+    },
+    "triggers": {
+      "on_resolve": "alla risoluzione di rituale/reazione",
+      "on_enter": "quando la presenza entra in campo",
+      "on_attack": "quando questa unita e dichiarata assalitrice",
+      "on_die": "quando va dal campo all'archivio",
+      "at_upkeep": "all'inizio del mantenimento del controllore",
+      "at_end_step": "all'inizio del passo 'fine' del controllore",
+      "activated": "abilita attivata con costo",
+      "static": "effetto continuo finche la presenza e in campo"
+    },
+    "target_kinds": [
+      "unit",
+      "player",
+      "unit_or_player",
+      "spell"
+    ],
+    "target_filters": {
+      "engaged": "bool: solo unita impegnate/non impegnate"
+    },
+    "target_refs": [
+      "tN (bersaglio scelto)",
+      "self",
+      "controller",
+      "opponent",
+      "defending_player",
+      "your_units",
+      "opponent_units",
+      "all_units"
+    ],
+    "ops": {
+      "deal_damage": "{to, amount}",
+      "draw": "{to, amount}",
+      "discard": "{to, amount} scelta del giocatore",
+      "gain_life": "{to, amount}",
+      "lose_life": "{to, amount} (non e danno)",
+      "destroy": "{to}",
+      "buff": "{to, power, toughness, duration: end_of_turn|permanent|static}",
+      "grant_keyword": "{to, keyword, duration}",
+      "add_marks": "{to, amount} (+1/+1; non usato dalle carte del prototipo)",
+      "counter": "{to: spell, unless_pay?: n}",
+      "create_token": "{token_id, count, controller: you|opponent}",
+      "bounce": "{to}",
+      "engage": "{to}",
+      "add_essence": "{color, amount} solo abilita di essenza"
+    }
+  },
+  "cards": [
+    {
+      "id": "dom-fucina",
+      "name": "Fucina",
+      "faction": "fiamma",
+      "colors": [],
+      "cost": {
+        "generic": 0,
+        "colored": {}
+      },
+      "essence_value": 0,
+      "type": "dominio",
+      "basic": true,
+      "unique": false,
+      "subtype": "Dominio fondamentale",
+      "power": null,
+      "toughness": null,
+      "rarity": "basic",
+      "keywords": [],
+      "text": "Impegna per produrre 1 essenza di Fiamma.",
+      "produces": [
+        "fiamma"
+      ],
+      "effects": [
+        {
+          "trigger": "activated",
+          "is_essence_ability": true,
+          "cost": {
+            "engage": true
+          },
+          "targets": [],
+          "ops": [
+            {
+              "op": "add_essence",
+              "color": "fiamma",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "001/027"
+    },
+    {
+      "id": "dom-conca",
+      "name": "Conca",
+      "faction": "marea",
+      "colors": [],
+      "cost": {
+        "generic": 0,
+        "colored": {}
+      },
+      "essence_value": 0,
+      "type": "dominio",
+      "basic": true,
+      "unique": false,
+      "subtype": "Dominio fondamentale",
+      "power": null,
+      "toughness": null,
+      "rarity": "basic",
+      "keywords": [],
+      "text": "Impegna per produrre 1 essenza di Marea.",
+      "produces": [
+        "marea"
+      ],
+      "effects": [
+        {
+          "trigger": "activated",
+          "is_essence_ability": true,
+          "cost": {
+            "engage": true
+          },
+          "targets": [],
+          "ops": [
+            {
+              "op": "add_essence",
+              "color": "marea",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "002/027"
+    },
+    {
+      "id": "fia-scintilla-ardita",
+      "name": "Scintilla Ardita",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 0,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 1,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Scintilla",
+      "power": 1,
+      "toughness": 1,
+      "rarity": "ordinaria",
+      "keywords": [
+        "impeto"
+      ],
+      "text": "Impeto.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "003/027"
+    },
+    {
+      "id": "fia-cursore-fucina",
+      "name": "Cursore della Fucina",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 2,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Predone",
+      "power": 2,
+      "toughness": 1,
+      "rarity": "ordinaria",
+      "keywords": [
+        "colpoAnticipato"
+      ],
+      "text": "Colpo anticipato.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "004/027"
+    },
+    {
+      "id": "fia-predone-calanchi",
+      "name": "Predone dei Calanchi",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 2,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Predone",
+      "power": 3,
+      "toughness": 1,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "005/027"
+    },
+    {
+      "id": "fia-tizzone-latrante",
+      "name": "Tizzone Latrante",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 3,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Scintilla",
+      "power": 3,
+      "toughness": 2,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "Quando entra in campo, infligge 1 danno all'avversario.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_enter",
+          "targets": [],
+          "ops": [
+            {
+              "op": "deal_damage",
+              "to": "opponent",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "006/027"
+    },
+    {
+      "id": "fia-dardo-brace",
+      "name": "Dardo di Brace",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 0,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 1,
+      "type": "reazione",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "Infligge 2 danni a un'unità o a un giocatore bersaglio.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "unit_or_player",
+              "controller": "any",
+              "count": 1,
+              "filter": {}
+            }
+          ],
+          "ops": [
+            {
+              "op": "deal_damage",
+              "to": "t1",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "007/027"
+    },
+    {
+      "id": "fia-slancio-furioso",
+      "name": "Slancio Furioso",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 0,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 1,
+      "type": "reazione",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "Un'unità che controlli bersaglio ottiene +2/+0 fino alla fine del turno.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "unit",
+              "controller": "you",
+              "count": 1,
+              "filter": {}
+            }
+          ],
+          "ops": [
+            {
+              "op": "buff",
+              "to": "t1",
+              "power": 2,
+              "toughness": 0,
+              "duration": "end_of_turn"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "008/027"
+    },
+    {
+      "id": "fia-banditore-falo",
+      "name": "Banditore del Falò",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "fiamma": 2
+        }
+      },
+      "essence_value": 3,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Predone",
+      "power": 2,
+      "toughness": 3,
+      "rarity": "insolita",
+      "keywords": [
+        "allerta"
+      ],
+      "text": "Allerta. Quando assale, ottiene +1/+0 fino alla fine del turno.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_attack",
+          "targets": [],
+          "ops": [
+            {
+              "op": "buff",
+              "to": "self",
+              "power": 1,
+              "toughness": 0,
+              "duration": "end_of_turn"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "009/027"
+    },
+    {
+      "id": "fia-giavellotto-incandescente",
+      "name": "Giavellotto Incandescente",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 2,
+      "type": "rituale",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "insolita",
+      "keywords": [],
+      "text": "Infligge 4 danni a un'unità bersaglio.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "unit",
+              "controller": "any",
+              "count": 1,
+              "filter": {}
+            }
+          ],
+          "ops": [
+            {
+              "op": "deal_damage",
+              "to": "t1",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "010/027"
+    },
+    {
+      "id": "fia-furia-scorticante",
+      "name": "Furia Scorticante",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 3,
+        "colored": {
+          "fiamma": 1
+        }
+      },
+      "essence_value": 4,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Bestia",
+      "power": 4,
+      "toughness": 3,
+      "rarity": "insolita",
+      "keywords": [
+        "oltrepassare"
+      ],
+      "text": "Oltrepassare.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "011/027"
+    },
+    {
+      "id": "fia-assalto-concorde",
+      "name": "Assalto Concorde",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "fiamma": 2
+        }
+      },
+      "essence_value": 3,
+      "type": "rituale",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "insolita",
+      "keywords": [],
+      "text": "Le unità che controlli ottengono +2/+0 fino alla fine del turno.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [],
+          "ops": [
+            {
+              "op": "buff",
+              "to": "your_units",
+              "power": 2,
+              "toughness": 0,
+              "duration": "end_of_turn"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "012/027"
+    },
+    {
+      "id": "fia-cinerea-domatrice-roghi",
+      "name": "Cinerea, Domatrice di Roghi",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "fiamma": 2
+        }
+      },
+      "essence_value": 4,
+      "type": "unita",
+      "basic": false,
+      "unique": true,
+      "subtype": "Domatrice",
+      "power": 4,
+      "toughness": 3,
+      "rarity": "pregiata",
+      "keywords": [
+        "impeto"
+      ],
+      "text": "Unico. Impeto. Quando assale, infligge 1 danno al giocatore assalito.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_attack",
+          "targets": [],
+          "ops": [
+            {
+              "op": "deal_damage",
+              "to": "defending_player",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "013/027"
+    },
+    {
+      "id": "fia-titano-scoria",
+      "name": "Titano di Scoria",
+      "faction": "fiamma",
+      "colors": [
+        "fiamma"
+      ],
+      "cost": {
+        "generic": 3,
+        "colored": {
+          "fiamma": 2
+        }
+      },
+      "essence_value": 5,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Titano",
+      "power": 5,
+      "toughness": 5,
+      "rarity": "eminente",
+      "keywords": [
+        "oltrepassare"
+      ],
+      "text": "Oltrepassare. Quando entra in campo, infligge 2 danni a ciascuna unità avversaria.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_enter",
+          "targets": [],
+          "ops": [
+            {
+              "op": "deal_damage",
+              "to": "opponent_units",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "014/027"
+    },
+    {
+      "id": "mar-vedetta-risacca",
+      "name": "Vedetta della Risacca",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 2,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Vedetta",
+      "power": 1,
+      "toughness": 3,
+      "rarity": "ordinaria",
+      "keywords": [
+        "altitudine"
+      ],
+      "text": "Altitudine.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "015/027"
+    },
+    {
+      "id": "mar-anguilla-spettrale",
+      "name": "Anguilla Spettrale",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 3,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Spettro",
+      "power": 2,
+      "toughness": 2,
+      "rarity": "ordinaria",
+      "keywords": [
+        "sovrastare"
+      ],
+      "text": "Sovrastare.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "016/027"
+    },
+    {
+      "id": "mar-archivista-conca",
+      "name": "Archivista della Conca",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 3,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 4,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Sapiente",
+      "power": 2,
+      "toughness": 3,
+      "rarity": "ordinaria",
+      "keywords": [
+        "prontezza"
+      ],
+      "text": "Prontezza. Quando entra in campo, pesca una carta.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_enter",
+          "targets": [],
+          "ops": [
+            {
+              "op": "draw",
+              "to": "controller",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "017/027"
+    },
+    {
+      "id": "mar-sentinella-corallo",
+      "name": "Sentinella di Corallo",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 2,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Vedetta",
+      "power": 0,
+      "toughness": 4,
+      "rarity": "ordinaria",
+      "keywords": [
+        "presidio"
+      ],
+      "text": "Presidio.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "018/027"
+    },
+    {
+      "id": "mar-riflusso",
+      "name": "Riflusso",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 2,
+      "type": "reazione",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "Riporta in mano al proprietario un'unità bersaglio.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "unit",
+              "controller": "any",
+              "count": 1,
+              "filter": {}
+            }
+          ],
+          "ops": [
+            {
+              "op": "bounce",
+              "to": "t1"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "019/027"
+    },
+    {
+      "id": "mar-intuizione-profonda",
+      "name": "Intuizione Profonda",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 3,
+      "type": "rituale",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "Pesca due carte.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [],
+          "ops": [
+            {
+              "op": "draw",
+              "to": "controller",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "020/027"
+    },
+    {
+      "id": "mar-ostacolo-bruma",
+      "name": "Ostacolo di Bruma",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 0,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 1,
+      "type": "reazione",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "ordinaria",
+      "keywords": [],
+      "text": "Interrompe una formula bersaglio, a meno che il suo controllore non paghi 2.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "spell",
+              "controller": "any",
+              "count": 1,
+              "filter": {}
+            }
+          ],
+          "ops": [
+            {
+              "op": "counter",
+              "to": "t1",
+              "unless_pay": 2
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "021/027"
+    },
+    {
+      "id": "mar-diniego-marino",
+      "name": "Diniego Marino",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 1,
+        "colored": {
+          "marea": 2
+        }
+      },
+      "essence_value": 3,
+      "type": "reazione",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "insolita",
+      "keywords": [],
+      "text": "Interrompe una formula bersaglio.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "spell",
+              "controller": "any",
+              "count": 1,
+              "filter": {}
+            }
+          ],
+          "ops": [
+            {
+              "op": "counter",
+              "to": "t1"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "022/027"
+    },
+    {
+      "id": "mar-presa-abisso",
+      "name": "Presa dell'Abisso",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 3,
+      "type": "rituale",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "insolita",
+      "keywords": [],
+      "text": "Annienta un'unità impegnata bersaglio.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [
+            {
+              "id": "t1",
+              "kind": "unit",
+              "controller": "any",
+              "count": 1,
+              "filter": {
+                "engaged": true
+              }
+            }
+          ],
+          "ops": [
+            {
+              "op": "destroy",
+              "to": "t1"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "023/027"
+    },
+    {
+      "id": "mar-evocazione-schiuma",
+      "name": "Evocazione di Schiuma",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 3,
+      "type": "rituale",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "insolita",
+      "keywords": [],
+      "text": "Crea due effigi Spirito d'Acqua 1/1 con Sovrastare.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_resolve",
+          "targets": [],
+          "ops": [
+            {
+              "op": "create_token",
+              "token_id": "tok-spirito-acqua",
+              "count": 2,
+              "controller": "you"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "024/027"
+    },
+    {
+      "id": "mar-faro-sommerso",
+      "name": "Faro Sommerso",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "marea": 1
+        }
+      },
+      "essence_value": 3,
+      "type": "suggello",
+      "basic": false,
+      "unique": false,
+      "subtype": null,
+      "power": null,
+      "toughness": null,
+      "rarity": "insolita",
+      "keywords": [],
+      "text": "Le unità che controlli ottengono +0/+1.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "static",
+          "targets": [],
+          "ops": [
+            {
+              "op": "buff",
+              "to": "your_units",
+              "power": 0,
+              "toughness": 1,
+              "duration": "static"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "025/027"
+    },
+    {
+      "id": "mar-naia-custode-faro",
+      "name": "Naia, Custode del Faro",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 2,
+        "colored": {
+          "marea": 2
+        }
+      },
+      "essence_value": 4,
+      "type": "unita",
+      "basic": false,
+      "unique": true,
+      "subtype": "Custode",
+      "power": 3,
+      "toughness": 4,
+      "rarity": "pregiata",
+      "keywords": [
+        "sovrastare",
+        "schermo"
+      ],
+      "text": "Unico. Sovrastare. Schermo.",
+      "produces": null,
+      "effects": [],
+      "set_id": "proto",
+      "collector_number": "026/027"
+    },
+    {
+      "id": "mar-leviatano-crepuscolo",
+      "name": "Leviatano del Crepuscolo",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "cost": {
+        "generic": 4,
+        "colored": {
+          "marea": 2
+        }
+      },
+      "essence_value": 6,
+      "type": "unita",
+      "basic": false,
+      "unique": false,
+      "subtype": "Leviatano",
+      "power": 6,
+      "toughness": 6,
+      "rarity": "eminente",
+      "keywords": [],
+      "text": "Quando entra in campo, impegna ciascuna unità avversaria.",
+      "produces": null,
+      "effects": [
+        {
+          "trigger": "on_enter",
+          "targets": [],
+          "ops": [
+            {
+              "op": "engage",
+              "to": "opponent_units"
+            }
+          ]
+        }
+      ],
+      "set_id": "proto",
+      "collector_number": "027/027"
+    }
+  ],
+  "tokens": [
+    {
+      "id": "tok-spirito-acqua",
+      "name": "Spirito d'Acqua",
+      "faction": "marea",
+      "colors": [
+        "marea"
+      ],
+      "type": "unita",
+      "subtype": "Spirito",
+      "power": 1,
+      "toughness": 1,
+      "keywords": [
+        "sovrastare"
+      ],
+      "text": "Sovrastare.",
+      "effects": [],
+      "is_token": true
+    }
+  ],
+  "decks": [
+    {
+      "id": "deck-brace-viva",
+      "name": "Brace Viva (aggressivo)",
+      "faction": "fiamma",
+      "cards": [
+        {
+          "id": "dom-fucina",
+          "count": 16
+        },
+        {
+          "id": "fia-scintilla-ardita",
+          "count": 4
+        },
+        {
+          "id": "fia-cursore-fucina",
+          "count": 3
+        },
+        {
+          "id": "fia-predone-calanchi",
+          "count": 2
+        },
+        {
+          "id": "fia-tizzone-latrante",
+          "count": 2
+        },
+        {
+          "id": "fia-dardo-brace",
+          "count": 3
+        },
+        {
+          "id": "fia-slancio-furioso",
+          "count": 1
+        },
+        {
+          "id": "fia-banditore-falo",
+          "count": 2
+        },
+        {
+          "id": "fia-giavellotto-incandescente",
+          "count": 2
+        },
+        {
+          "id": "fia-furia-scorticante",
+          "count": 2
+        },
+        {
+          "id": "fia-assalto-concorde",
+          "count": 1
+        },
+        {
+          "id": "fia-cinerea-domatrice-roghi",
+          "count": 1
+        },
+        {
+          "id": "fia-titano-scoria",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "deck-alta-marea",
+      "name": "Alta Marea (controllo)",
+      "faction": "marea",
+      "cards": [
+        {
+          "id": "dom-conca",
+          "count": 17
+        },
+        {
+          "id": "mar-vedetta-risacca",
+          "count": 3
+        },
+        {
+          "id": "mar-anguilla-spettrale",
+          "count": 3
+        },
+        {
+          "id": "mar-archivista-conca",
+          "count": 3
+        },
+        {
+          "id": "mar-sentinella-corallo",
+          "count": 1
+        },
+        {
+          "id": "mar-riflusso",
+          "count": 2
+        },
+        {
+          "id": "mar-intuizione-profonda",
+          "count": 2
+        },
+        {
+          "id": "mar-ostacolo-bruma",
+          "count": 2
+        },
+        {
+          "id": "mar-diniego-marino",
+          "count": 2
+        },
+        {
+          "id": "mar-presa-abisso",
+          "count": 1
+        },
+        {
+          "id": "mar-evocazione-schiuma",
+          "count": 1
+        },
+        {
+          "id": "mar-faro-sommerso",
+          "count": 1
+        },
+        {
+          "id": "mar-naia-custode-faro",
+          "count": 1
+        },
+        {
+          "id": "mar-leviatano-crepuscolo",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "chain_agnostic": true,
+  "rarities": {
+    "basic": {
+      "it": "Fondamentale",
+      "in_packs": "slot dedicato",
+      "supply": "aperta"
+    },
+    "ordinaria": {
+      "it": "Ordinaria"
+    },
+    "insolita": {
+      "it": "Insolita"
+    },
+    "pregiata": {
+      "it": "Pregiata"
+    },
+    "eminente": {
+      "it": "Eminente"
+    }
+  },
+  "pack": {
+    "size": 15,
+    "slots": [
+      {
+        "slot": "common",
+        "count": 10,
+        "rarity": "ordinaria"
+      },
+      {
+        "slot": "uncommon",
+        "count": 3,
+        "rarity": "insolita"
+      },
+      {
+        "slot": "rare",
+        "count": 1,
+        "rarity": {
+          "pregiata": 0.875,
+          "eminente": 0.125
+        }
+      },
+      {
+        "slot": "basic",
+        "count": 1,
+        "rarity": "basic",
+        "faction": "uniform_among_edition_factions"
+      }
+    ],
+    "face_selection": "uniform_within_rarity_among_faces_with_remaining_supply",
+    "duplicates_within_pack": {
+      "ordinaria": "allowed_in_prototype",
+      "insolita": "allowed_in_prototype",
+      "pregiata": "n/a",
+      "eminente": "n/a",
+      "basic": "allowed"
+    },
+    "finish": {
+      "glossy_probability_per_non_basic_card": 0.08,
+      "glossy_is_gameplay_neutral": true
+    }
+  },
+  "drop_rates_per_pack": {
+    "ordinaria": 10,
+    "insolita": 3,
+    "pregiata": 0.875,
+    "eminente": 0.125,
+    "basic": 1
+  },
+  "edition": {
+    "id": "proto-alpha",
+    "network": "testnet_only",
+    "packs_cap": 10000,
+    "safety_factor": 1.2,
+    "face_cap_formula": "ceil(packs_cap * expected_slot_rate_for_rarity / faces_in_rarity * safety_factor)",
+    "face_caps": {
+      "ordinaria": {
+        "faces": 13,
+        "expected_per_face": 7692.3,
+        "cap_per_face": 9231
+      },
+      "insolita": {
+        "faces": 8,
+        "expected_per_face": 3750.0,
+        "cap_per_face": 4500
+      },
+      "pregiata": {
+        "faces": 2,
+        "expected_per_face": 4375.0,
+        "cap_per_face": 5250
+      },
+      "eminente": {
+        "faces": 2,
+        "expected_per_face": 625.0,
+        "cap_per_face": 750
+      }
+    },
+    "basic_supply": "uncapped, open edition, min price",
+    "exhausted_face_rule": "reroll within the same rarity; if the whole rarity is exhausted the pack sale must already be closed (guaranteed by safety_factor sizing and packs_cap)",
+    "starter_decks": [
+      {
+        "deck_id": "deck-brace-viva"
+      },
+      {
+        "deck_id": "deck-alta-marea"
+      }
+    ]
+  },
+  "royalty": {
+    "creator_bps_target": 500,
+    "enforcement": "adapter_dependent_best_effort"
+  },
+  "randomness": {
+    "derivation": "stream_i = SHA-256(seed || 'pentarchia/pack/v1' || pack_id || u32be(i)); uniform choice by rejection sampling on 64-bit words",
+    "slot_order": [
+      "common",
+      "uncommon",
+      "rare",
+      "basic"
+    ],
+    "providers": [
+      "vrf",
+      "commit_reveal"
+    ]
+  },
+  "ownership_identifiers": {
+    "owner": "CAIP-10 account id",
+    "instance": "CAIP-19 asset id + token id (chain-qualified)"
+  },
+  "on_chain": [
+    "ownership of card instances",
+    "mint events from pack openings (pack_id, seed reference, face ids)",
+    "tournament entry + prize escrow",
+    "hash anchor of signed match logs",
+    "royalty parameters"
+  ],
+  "off_chain": [
+    "rules engine and match execution",
+    "deck building and legality check",
+    "matchmaking, AI opponents",
+    "card face data and art",
+    "signed action logs (full)",
+    "analytics"
+  ]
+}
